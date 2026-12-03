@@ -10,4 +10,16 @@ public class EspecialidadesController : Controller
 
         return View();
     }
+    public IActionResult Details(int id, string nome)
+{
+    if (id < 1 || id > 3)
+    {
+        return NotFound();      // 404: essa especialidade não existe na clínica
+    }
+
+    ViewData["Id"] = id;
+    ViewData["Nome"] = nome;
+
+    return View();
+}
 }
