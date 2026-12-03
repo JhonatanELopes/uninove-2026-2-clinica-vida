@@ -22,4 +22,17 @@ public class EspecialidadesController : Controller
 
     return View();
 }
+public IActionResult Index()
+{
+    var contagem = new Dictionary<int, int>();
+
+    foreach (var e in ClinicaEmMemoria.Especialidades)
+    {
+        contagem[e.Id] = ClinicaEmMemoria.Medicos.Count(m => m.EspecialidadeId == e.Id);
+    }
+
+    ViewBag.MedicosPorEspecialidade = contagem;
+
+    return View(ClinicaEmMemoria.Especialidades);
+}
 }
