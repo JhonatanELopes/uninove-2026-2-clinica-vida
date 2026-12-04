@@ -6,9 +6,16 @@ public class EspecialidadesController : Controller
 {
     public IActionResult Index()
     {
-        ViewData["Titulo"] = "Especialidades da Clínica Vida+";
+        var contagem = new Dictionary<int, int>();
 
-        return View();
+        foreach (var e in ClinicaEmMemoria.Especialidades)
+        {
+            contagem[e.Id] = ClinicaEmMemoria.Medicos.Count(m => m.EspecialidadeId == e.Id);
+        }
+
+        ViewBag.MedicosPorEspecialidade = contagem;
+
+        return View(ClinicaEmMemoria.Especialidades);
     }
     public IActionResult Details(int id, string nome)
 {
