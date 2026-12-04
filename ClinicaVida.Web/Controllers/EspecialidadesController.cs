@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using ClinicaVida.Web.Models;
 
 namespace ClinicaVida.Web.Controllers;
 
